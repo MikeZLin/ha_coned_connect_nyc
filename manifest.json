@@ -1,0 +1,11 @@
+{
+  "domain": "coned_connect",
+  "name": "Con Edison Interval Usage",
+  "version": "0.1.0",
+  "documentation": "https://github.com/MikeZLin/ha_coned_connect_nyc",
+  "issue_tracker": "https://github.com/MikeZLin/ha_coned_connect_nyc/issues",
+  "codeowners": ["@MikeZLin"],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "requirements": []
+}
