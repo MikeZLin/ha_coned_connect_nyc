@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -35,7 +36,7 @@ SENSORS = (
         name="Latest Interval Energy",
         unit=UnitOfEnergy.KILO_WATT_HOUR,
         device_class=SensorDeviceClass.ENERGY,
-        state_class=SensorStateClass.MEASUREMENT,
+        state_class=SensorStateClass.TOTAL,
         icon="mdi:lightning-bolt",
     ),
     SensorDescription(
@@ -88,6 +89,22 @@ class IntervalSensor(CoordinatorEntity[ConEdisonIntervalCoordinator], SensorEnti
     def native_value(self) -> float | None:
         value = self.coordinator.data.get(self.description.key)
         return float(value) if value is not None else None
+
+    @property
+    def last_reset(self) -> datetime | None:
+        if self.description.key != "interval_energy_kwh":
+            return None
+        attributes = self.coordinator.data.get("attributes", {})
+        if not isinstance(attributes, dict):
+            return None
+        interval_start = attributes.get("interval_start")
+        if not isinstance(interval_start, str):
+            return None
+        try:
+            parsed = datetime.fromisoformat(interval_start)
+        except ValueError:
+            return None
+        return parsed if parsed.tzinfo is not None else None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
