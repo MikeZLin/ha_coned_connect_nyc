@@ -18,6 +18,12 @@ Both entities expose interval start/end, fetch time, source, source resolution,
 and measured/estimated quality as attributes. The integration polls the local
 scraper every five minutes.
 
+The integration also imports complete UTC hours into Home Assistant's recorder
+as external long-term statistics. Four 15-minute energy readings are summed for
+each hour, while power is duration-weighted. In the Energy dashboard, select the
+`Con Edison Hourly Energy` statistic. Its timestamps reflect the utility usage
+window rather than the later time at which the scraper fetched the data.
+
 ## Install with HACS
 
 1. Install HACS if it is not already installed.
