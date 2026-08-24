@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import aiohttp
@@ -9,10 +10,12 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .const import DOMAIN, SCAN_INTERVAL
 
+LOGGER = logging.getLogger(__name__)
+
 
 class ConEdisonIntervalCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def __init__(self, hass: HomeAssistant, api_url: str) -> None:
-        super().__init__(hass, name=DOMAIN, update_interval=SCAN_INTERVAL)
+        super().__init__(hass, LOGGER, name=DOMAIN, update_interval=SCAN_INTERVAL)
         self.api_url = api_url.rstrip("/")
 
     async def _async_update_data(self) -> dict[str, Any]:
