@@ -24,6 +24,10 @@ each hour, while power is duration-weighted. In the Energy dashboard, select the
 `Con Edison Hourly Energy` statistic. Its timestamps reflect the utility usage
 window rather than the later time at which the scraper fetched the data.
 
+The device also provides an **Electricity Rate** number entity, defaulting to
+`0.30 USD/kWh`. Changing it recalculates the `Con Edison Estimated Cost`
+external statistic across the retained usage history.
+
 ## Install with HACS
 
 1. Install HACS if it is not already installed.
