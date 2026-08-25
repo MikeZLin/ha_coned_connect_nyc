@@ -24,9 +24,15 @@ each hour, while power is duration-weighted. In the Energy dashboard, select the
 `Con Edison Hourly Energy` statistic. Its timestamps reflect the utility usage
 window rather than the later time at which the scraper fetched the data.
 
+The scraper's daily history is imported independently as `Con Edison Daily
+Energy`. Use that statistic for day-aggregated, multi-day dashboard graphs so
+the chart uses Con Edison's daily totals rather than rebuilding days from the
+shorter interval history.
+
 The device also provides an **Electricity Rate** number entity, defaulting to
 `30 ¢/kWh`. Changing it recalculates the `Con Edison Estimated Cost`
-external statistic across the retained usage history.
+and `Con Edison Daily Estimated Cost` external statistics across the retained
+usage history.
 
 ## Install with HACS
 
